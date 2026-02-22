@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nivex - Cadastro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Audiowide&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css-pages/register.css" />
+  </head>
+  <body>
+    <div class="background-animation">
+      <div class="particle particle-1"></div>
+      <div class="particle particle-2"></div>
+      <div class="particle particle-3"></div>
+      <div class="particle particle-4"></div>
+      <div class="particle particle-5"></div>
+    </div>
+
+    <div class="container">
+      <div class="register-wrapper">
+        <!-- Logo Section -->
+        <div class="logo-section">
+          <div class="logo-container">
+            <div class="logo-circle">
+              <i class="fas fa-bolt"></i>
+            </div>
+          </div>
+          <h1 class="logo-text">Nivex</h1>
+          <p class="logo-subtitle">CRIAR CONTA</p>
+        </div>
+
+        <!-- Register Form -->
+        <form class="register-form" id="registerForm">
+          <!-- Nome Input -->
+          <div class="input-group">
+            <label for="nome" class="input-label">NOME DO CAÇADOR</label>
+            <div class="input-wrapper">
+              <i class="fas fa-user input-icon"></i>
+              <input
+                type="text"
+                id="nome"
+                name="nome"
+                class="input-field"
+                placeholder="Digite seu nome"
+                required
+              />
+              <div class="input-border"></div>
+            </div>
+            <span class="input-hint"></span>
+          </div>
+
+          <!-- Email Input -->
+          <div class="input-group">
+            <label for="email" class="input-label">E-MAIL</label>
+            <div class="input-wrapper">
+              <i class="fas fa-envelope input-icon"></i>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="input-field"
+                placeholder="Digite seu e-mail"
+                required
+              />
+              <div class="input-border"></div>
+            </div>
+            <span class="input-hint"></span>
+          </div>
+
+          <!-- Password Input -->
+          <div class="input-group">
+            <label for="password" class="input-label">SENHA</label>
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="input-field"
+                placeholder="Digite sua senha"
+                required
+              />
+              <button type="button" class="toggle-password" id="togglePassword">
+                <i class="fas fa-eye-slash"></i>
+              </button>
+              <div class="input-border"></div>
+            </div>
+            <span class="input-hint">Mínimo 6 caracteres</span>
+          </div>
+
+          <!-- Confirm Password Input -->
+          <div class="input-group">
+            <label for="confirmPassword" class="input-label"
+              >CONFIRMAR SENHA</label
+            >
+            <div class="input-wrapper">
+              <i class="fas fa-lock input-icon"></i>
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                class="input-field"
+                placeholder="Confirme sua senha"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                id="toggleConfirmPassword"
+              >
+                <i class="fas fa-eye-slash"></i>
+              </button>
+              <div class="input-border"></div>
+            </div>
+            <span class="input-hint"></span>
+          </div>
+
+          <!-- Password Strength Indicator -->
+          <div class="password-strength">
+            <div class="strength-bar">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <span class="strength-text" id="strengthText">Força: Fraca</span>
+          </div>
+
+          <!-- Register Button -->
+          <button type="submit" class="register-button" id="registerBtn">
+            <span class="button-text">CRIAR CONTA</span>
+            <span class="button-icon">
+              <i class="fas fa-arrow-right"></i>
+            </span>
+            <div class="button-glow"></div>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="divider">
+          <span>JÁ TEM CONTA?</span>
+        </div>
+
+        <!-- Login Link -->
+        <button
+          class="login-link-button"
+          id="loginLinkBtn"
+          onclick="location.href = 'login.html'"
+        >
+          <span class="button-text">VOLTAR PARA LOGIN</span>
+          <i class="fas fa-sign-in-alt"></i>
+        </button>
+
+        <!-- Terms -->
+        <div class="terms">
+          <p>
+            Ao criar uma conta, você concorda com nossos
+            <a href="#">Termos de Uso</a> e
+            <a href="#">Política de Privacidade</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Side - Info Panel -->
+      <div class="info-panel">
+        <div class="info-content">
+          <h2>Bem-vindo ao Nivex</h2>
+          <p>Junte-se a milhares de caçadores evoluindo constantemente</p>
+
+          <div class="benefits">
+            <div class="benefit-item">
+              <div class="benefit-icon">
+                <i class="fas fa-star"></i>
+              </div>
+              <div class="benefit-text">
+                <h3>Sistema de Ranks</h3>
+                <p>Evolua através dos ranks e desbloqueie novos poderes</p>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="benefit-text">
+                <h3>Comunidade Global</h3>
+                <p>Conecte-se com caçadores de todo o mundo</p>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-icon">
+                <i class="fas fa-trophy"></i>
+              </div>
+              <div class="benefit-text">
+                <h3>Competições</h3>
+                <p>Participe de eventos e ganhe recompensas exclusivas</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert Messages -->
+    <div class="alert-container" id="alertContainer"></div>
+
+    <!-- 1. Firebase CDN v8 -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <!-- 2. Inicializa o Firebase e define window.auth / window.db -->
+    <script src="../javascript-pages/firebase-config.js"></script>
+
+    <!-- 3. Helpers de auth e banco -->
+    <script src="../javascript-pages/firebaseAuth.js"></script>
+
+    <!-- 4. Lógica das páginas -->
+    <script src="../javascript-pages/script.js"></script>
+  </body>
+</html>

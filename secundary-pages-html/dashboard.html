@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nivex - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Audiowide&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../css-pages/dashboard-style.css" />
+  </head>
+  <body>
+    <!-- BACKGROUND -->
+    <div class="background-container">
+      <div class="grid-background"></div>
+      <div class="particle-container" id="particleContainer"></div>
+      <div class="glow-orb glow-orb-1"></div>
+      <div class="glow-orb glow-orb-2"></div>
+      <div class="glow-orb glow-orb-3"></div>
+    </div>
+
+    <!-- SERVER SELECTION MODAL -->
+    <div class="modal-overlay" id="serverModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Selecione seu Servidor</h2>
+          <p>Escolha em qual servidor você deseja jogar</p>
+        </div>
+        <div class="server-options" id="serverOptions"></div>
+      </div>
+    </div>
+
+    <!-- CREATE MISSION MODAL -->
+    <div class="modal-overlay" id="createMissionModal">
+      <div class="modal-content" style="max-width: 420px">
+        <div class="modal-header">
+          <h2>Criar Nova Missão</h2>
+          <button class="btn-close" id="closeMissionModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <form id="createMissionForm">
+          <div class="form-group">
+            <label for="missionName">Nome da Missão</label>
+            <input
+              type="text"
+              id="missionName"
+              placeholder="Ex: Correr 5km"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="missionCategory">Categoria</label>
+            <select id="missionCategory" required></select>
+          </div>
+          <div class="form-group">
+            <label for="missionXP">Recompensa XP</label>
+            <input
+              type="number"
+              id="missionXP"
+              min="10"
+              max="500"
+              value="100"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="missionDescription">Descrição (opcional)</label>
+            <textarea
+              id="missionDescription"
+              placeholder="Detalhes da missão..."
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-plus"></i> Criar Missão
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="dashboard-container">
+      <!-- HEADER -->
+      <header class="dashboard-header">
+        <div class="header-left">
+          <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+          <span class="logo-text">NIVEX</span>
+        </div>
+        <div class="header-right">
+          <button class="btn-notification" id="notificationBtn">
+            <i class="fas fa-bell"></i>
+            <span
+              class="notification-badge"
+              id="notificationCount"
+              style="display: none"
+            ></span>
+          </button>
+          <button class="btn-profile" id="profileBtn">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <!-- INÍCIO TAB -->
+        <section class="tab-content active" id="tab-inicio">
+          <div class="greeting-section">
+            <p class="greeting-text" id="greetingText">Bem-vindo de volta</p>
+            <h2 class="hunter-name" id="hunterName">CAÇADOR</h2>
+          </div>
+
+          <div class="status-card">
+            <div class="profile-image" id="profileImage">⚔️</div>
+            <div class="status-center">
+              <p class="classification" id="classification">RECRUTA</p>
+              <h3 class="level" id="level">NÍVEL 1</h3>
+            </div>
+            <div class="status-right">
+              <span class="xp-value" id="totalXP">0</span>
+              <span class="xp-label">XP TOTAL</span>
+            </div>
+          </div>
+
+          <div class="progress-section">
+            <div class="progress-header">
+              <span class="progress-title">
+                <i class="fas fa-arrow-trend-up"></i>
+                PROGRESSO PARA NÍVEL <span id="nextLevel">2</span>
+              </span>
+              <span class="progress-percentage" id="progressPercentage"
+                >0%</span
+              >
+            </div>
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                id="progressFill"
+                style="width: 0%"
+              ></div>
+            </div>
+            <div class="progress-info">
+              <span id="xpCurrent">0 XP</span>
+              <span id="xpRemaining">Faltam 1.000 XP</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card orange">
+              <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+              <div class="stat-content">
+                <p class="stat-title">XP TOTAL</p>
+                <p class="stat-value" id="statXP">0</p>
+              </div>
+            </div>
+            <div class="stat-card green">
+              <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+              <div class="stat-content">
+                <p class="stat-title">MISSÕES</p>
+                <p class="stat-value" id="statMissions">0</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="missions-section">
+            <h3 class="section-title">
+              <i class="fas fa-crosshairs"></i> MISSÕES DO DIA
+            </h3>
+            <div class="missions-list" id="fixedMissions"></div>
+            <div class="missions-list" id="customMissions"></div>
+            <button class="btn-create-mission" id="createMissionBtn">
+              <i class="fas fa-plus"></i> Criar Nova Missão
+            </button>
+          </div>
+        </section>
+
+        <!-- MISSIONS TAB -->
+        <section class="tab-content" id="tab-missions">
+          <h2 class="section-title">
+            <i class="fas fa-list-check"></i> TODAS AS MISSÕES
+          </h2>
+          <div class="missions-list" id="missionsFullList"></div>
+        </section>
+
+        <!-- RANKING TAB -->
+        <section class="tab-content" id="tab-ranking">
+          <h2 class="section-title">
+            <i class="fas fa-trophy"></i> RANKING — SERVIDOR
+            <span id="serverDisplay">GLOBAL</span>
+          </h2>
+          <div class="ranking-table" id="rankingTable"></div>
+          <button class="btn-view-full-ranking">Ver Ranking Completo</button>
+          <br /><br />
+          <h3 class="section-title">
+            <i class="fas fa-crown"></i> SISTEMA DE RANKS
+          </h3>
+          <div class="ranks-grid">
+            <div class="rank-card rank-e">
+              <div class="rank-letter">E</div>
+              <div class="rank-name">Iniciante</div>
+              <div class="rank-level">Rank 1</div>
+              <div class="rank-bar">
+                <div class="rank-bar-fill" style="width: 12.5%"></div>
+              </div>
+            </div>
+            <div class="rank-card rank-d">
+              <div class="rank-letter">D</div>
+              <div class="rank-name">Aprendiz</div>
+              <div class="rank-level">Rank 2</div>
+              <div class="rank-bar">
+                <div class="rank-bar-fill" style="width: 25%"></div>
+              </div>
+            </div>
+            <div class="rank-card rank-c">
+              <div class="rank-letter">C</div>
+              <div class="rank-name">Competente</div>
+              <div class="rank-level">Rank 3</div>
+              <div class="rank-bar">
+                <div class="rank-bar-fill" style="width: 37.5%"></div>
+              </div>
+            </div>
+            <div class="rank-card rank-b">
+              <div class="rank-letter">B</div>
+              <div class="rank-name">Experiente</div>
+              <div class="rank-level">Rank 4</div>
+              <div class="rank-bar">
+                <div class="rank-bar-fill" style="width: 50%"></div>
+              </div>
+            </div>
+            <div class="rank-card rank-a">
+              <div class="rank-letter">A</div>
+              <div class="rank-name">Avançado</div>
+              <div class="rank-level">Rank 5</div>
+              <div class="rank-bar">
+                <div class="rank-bar-fill" style="width: 62.5%"></div>
+              </div>
+            </div>
+            <div class="rank-card rank-s">
+              <div class="rank-letter">S</div>
+              <div class="rank-name">Elite</div>
+              <div class="rank-level">Rank 6</div>
+              <div class="rank-bar">
+                <div class="rank-bar-fill" style="width: 75%"></div>
+              </div>
+            </div>
+            <div class="rank-card rank-ss">
+              <div class="rank-letter">SS</div>
+              <div class="rank-name">Lendário</div>
+              <div class="rank-level">Rank 7</div>
+              <div class="rank-bar">
+                <div class="rank-bar-fill" style="width: 87.5%"></div>
+              </div>
+            </div>
+            <div class="rank-card rank-sss">
+              <div class="rank-letter">SSS</div>
+              <div class="rank-name">Divino</div>
+              <div class="rank-level">Rank 8</div>
+              <div class="rank-bar">
+                <div class="rank-bar-fill" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             ATTRIBUTES TAB
+             CORREÇÃO: adicionado class="tab-content" e id="tab-attributes"
+        ============================================================ -->
+        <section class="tab-content" id="tab-attributes">
+          <h2 class="section-title">
+            <i class="fas fa-dna"></i>
+            <span class="glitch" data-text="ATRIBUTOS">ATRIBUTOS</span>
+          </h2>
+
+          <!-- Radar Chart Card -->
+          <div class="radar-wrapper" id="radarWrapper">
+            <div class="radar-corner tl"></div>
+            <div class="radar-corner tr"></div>
+            <div class="radar-corner bl"></div>
+            <div class="radar-corner br"></div>
+
+            <svg
+              id="radarChart"
+              viewBox="0 0 360 320"
+              width="100%"
+              style="max-width: 400px"
+            >
+              <defs>
+                <radialGradient id="radarFillGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(0,224,255,0.55)" />
+                  <stop offset="100%" stop-color="rgba(0,188,212,0.04)" />
+                </radialGradient>
+                <filter id="axisGlow">
+                  <feGaussianBlur stdDeviation="1" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="dataGlow">
+                  <feGaussianBlur stdDeviation="3.5" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="dotGlow">
+                  <feGaussianBlur stdDeviation="2.5" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <g transform="translate(180,162)">
+                <g
+                  id="radarGrid"
+                  stroke="rgba(0,188,212,0.18)"
+                  stroke-width="1"
+                  fill="none"
+                  filter="url(#axisGlow)"
+                ></g>
+                <g
+                  id="radarAxes"
+                  stroke="rgba(0,188,212,0.22)"
+                  stroke-width="1"
+                ></g>
+                <polygon
+                  id="radarDataFill"
+                  fill="url(#radarFillGrad)"
+                  stroke="none"
+                />
+                <polygon
+                  id="radarDataPoly"
+                  fill="none"
+                  stroke="rgba(0,224,255,0.9)"
+                  stroke-width="2.2"
+                  filter="url(#dataGlow)"
+                />
+                <g id="radarDots"></g>
+                <g id="radarLabels"></g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Stats Bar -->
+          <div class="attr-stats-bar" id="attrStatsBar">
+            <div class="attr-stat-cell">
+              <div class="attr-stat-label">Total</div>
+              <div class="attr-stat-value" id="attrTotal">0</div>
+            </div>
+            <div class="attr-stat-divider"></div>
+            <div class="attr-stat-cell">
+              <div class="attr-stat-label">Média</div>
+              <div class="attr-stat-value" id="attrMedia">0</div>
+            </div>
+            <div class="attr-stat-divider"></div>
+            <div class="attr-stat-cell">
+              <div class="attr-stat-label">Maior</div>
+              <div class="attr-stat-value" id="attrMaior">0</div>
+            </div>
+          </div>
+
+          <!-- Barras horizontais -->
+          <div class="attr-bars-section" id="attrBarsSection"></div>
+        </section>
+      </main>
+
+      <!-- BOTTOM NAV -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="tab-inicio">
+          <i class="fas fa-house"></i><span>Início</span>
+        </button>
+        <button class="nav-item" data-tab="tab-missions">
+          <i class="fas fa-list-check"></i><span>Missões</span>
+        </button>
+        <button class="nav-item" data-tab="tab-ranking">
+          <i class="fas fa-trophy"></i><span>Ranking</span>
+        </button>
+        <button class="nav-item" data-tab="tab-attributes">
+          <i class="fas fa-dna"></i><span>Atributos</span>
+        </button>
+      </nav>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="../javascript-pages/firebase-config.js"></script>
+    <script src="../javascript-pages/firebase-dashboard.js"></script>
+    <script src="../javascript-pages/dashboard-script.js"></script>
+  </body>
+</html>

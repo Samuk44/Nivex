@@ -1,0 +1,2436 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPIKE - Evolua sua Vida | Sistema de Ranking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Audiowide&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #00bcd4;
+        --primary-light: #00d4e8;
+        --primary-dark: #0097a7;
+        --secondary: #ffd700;
+        --secondary-light: #ffeb3b;
+        --bg-dark: #0a0e27;
+        --bg-darker: #050810;
+        --bg-card: rgba(15, 25, 50, 0.6);
+        --text-primary: #ffffff;
+        --text-secondary: #b0bec5;
+        --text-tertiary: #90a4ae;
+        --accent-purple: #9c27b0;
+        --accent-pink: #e91e63;
+        --accent-green: #4caf50;
+        --accent-orange: #ff9800;
+        --glow-primary: rgba(0, 188, 212, 0.5);
+        --glow-secondary: rgba(255, 215, 0, 0.3);
+        --shadow-dark: rgba(0, 0, 0, 0.8);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Space Mono", monospace;
+        background: linear-gradient(
+          135deg,
+          var(--bg-darker) 0%,
+          var(--bg-dark) 100%
+        );
+        background-attachment: fixed;
+        color: var(--text-primary);
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* ========================================
+   BACKGROUND EFFECTS - OTIMIZADO
+   ======================================== */
+
+      .background-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+        will-change: transform;
+      }
+
+      .grid-background {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(
+            0deg,
+            transparent 24%,
+            rgba(0, 188, 212, 0.05) 25%,
+            rgba(0, 188, 212, 0.05) 26%,
+            transparent 27%,
+            transparent 74%,
+            rgba(0, 188, 212, 0.05) 75%,
+            rgba(0, 188, 212, 0.05) 76%,
+            transparent 77%,
+            transparent
+          ),
+          linear-gradient(
+            90deg,
+            transparent 24%,
+            rgba(0, 188, 212, 0.05) 25%,
+            rgba(0, 188, 212, 0.05) 26%,
+            transparent 27%,
+            transparent 74%,
+            rgba(0, 188, 212, 0.05) 75%,
+            rgba(0, 188, 212, 0.05) 76%,
+            transparent 77%,
+            transparent
+          );
+        background-size: 50px 50px;
+        background-attachment: fixed;
+        will-change: auto;
+      }
+
+      .particle-container {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        will-change: transform;
+      }
+
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: var(--primary);
+        border-radius: 50%;
+        opacity: 0.5;
+        animation: float 20s infinite;
+        transform: translate3d(0, 0, 0);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.5;
+        }
+        90% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translate3d(100px, -100vh, 0);
+          opacity: 0;
+        }
+      }
+
+      .glow-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.15;
+        animation: pulse 8s ease-in-out infinite;
+        will-change: transform;
+      }
+
+      .glow-orb-1 {
+        width: 300px;
+        height: 300px;
+        background: var(--primary);
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .glow-orb-2 {
+        width: 250px;
+        height: 250px;
+        background: var(--accent-purple);
+        top: 50%;
+        right: 10%;
+        animation-delay: 2s;
+      }
+
+      .glow-orb-3 {
+        width: 200px;
+        height: 200px;
+        background: var(--secondary);
+        bottom: 10%;
+        left: 50%;
+        animation-delay: 4s;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+          opacity: 0.15;
+        }
+        50% {
+          transform: translate3d(0, 0, 0) scale(1.2);
+          opacity: 0.25;
+        }
+      }
+
+      /* ========================================
+   HEADER - OTIMIZADO
+   ======================================== */
+
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 70px;
+        background: rgba(5, 8, 16, 0.8);
+        border-bottom: 2px solid var(--primary);
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 30px rgba(0, 188, 212, 0.2);
+        will-change: transform;
+      }
+
+      .header-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+        height: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Audiowide", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: var(--primary);
+        text-shadow: 0 0 20px var(--glow-primary);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .logo:hover {
+        transform: scale(1.05);
+        text-shadow: 0 0 40px var(--glow-primary);
+      }
+
+      .logo i {
+        font-size: 28px;
+        animation: spin 3s linear infinite;
+        will-change: transform;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .nav {
+        display: flex;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .nav-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--primary);
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .nav-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      .nav-toggle span {
+        width: 25px;
+        height: 2px;
+        background: var(--primary);
+        transition: all 0.3s ease;
+      }
+
+      /* ========================================
+   HERO SECTION
+   ======================================== */
+
+      .hero {
+        margin-top: 70px;
+        padding: 80px 40px;
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        background: rgba(0, 188, 212, 0.1);
+        border: 2px solid var(--primary);
+        border-radius: 50px;
+        color: var(--primary);
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-weight: 700;
+        margin-bottom: 20px;
+        animation: slideInLeft 0.8s ease-out;
+        will-change: transform;
+      }
+
+      .hero-title {
+        font-family: "Audiowide", sans-serif;
+        font-size: 56px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 20px;
+        letter-spacing: 2px;
+        animation: slideInLeft 0.8s ease-out 0.1s both;
+        will-change: transform;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-description {
+        font-size: 16px;
+        color: var(--text-secondary);
+        line-height: 1.8;
+        margin-bottom: 30px;
+        animation: slideInLeft 0.8s ease-out 0.2s both;
+        will-change: transform;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 20px;
+        animation: slideInLeft 0.8s ease-out 0.3s both;
+        will-change: transform;
+      }
+
+      .btn {
+        padding: 14px 32px;
+        border: none;
+        border-radius: 8px;
+        font-family: "Audiowide", sans-serif;
+        font-size: 13px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+      }
+
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        color: var(--bg-dark);
+        box-shadow: 0 0 30px var(--glow-primary);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 50px var(--glow-primary);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(0, 188, 212, 0.1);
+        transform: translateY(-3px);
+      }
+
+      .btn-large {
+        padding: 18px 40px;
+        font-size: 14px;
+      }
+
+      /* ========================================
+   HERO VISUAL
+   ======================================== */
+
+      .hero-visual {
+        animation: slideInRight 0.8s ease-out;
+        will-change: transform;
+      }
+
+      .hero-card {
+        background: var(--bg-card);
+        border: 2px solid var(--primary);
+        border-radius: 16px;
+        padding: 30px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 40px var(--glow-primary);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 188, 212, 0.1),
+          transparent
+        );
+        pointer-events: none;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid rgba(0, 188, 212, 0.2);
+      }
+
+      .card-title {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .card-icon {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: var(--bg-dark);
+        animation: float 3s ease-in-out infinite;
+        will-change: transform;
+      }
+
+      .countdown {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .countdown-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .countdown-value {
+        font-family: "Orbitron", sans-serif;
+        font-size: 32px;
+        font-weight: 900;
+        color: var(--secondary);
+        text-shadow: 0 0 20px var(--glow-secondary);
+      }
+
+      .countdown-label {
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--text-tertiary);
+      }
+
+      /* ========================================
+   ANIMATIONS
+   ======================================== */
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* ========================================
+   SECTIONS GENERAL
+   ======================================== */
+
+      section {
+        padding: 80px 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .section-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .section-title {
+        font-family: "Audiowide", sans-serif;
+        font-size: 42px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .section-subtitle {
+        font-size: 16px;
+        color: var(--text-secondary);
+      }
+
+      /* ========================================
+   FEATURES SECTION
+   ======================================== */
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .feature-card {
+        background: var(--bg-card);
+        border: 2px solid rgba(0, 188, 212, 0.2);
+        border-radius: 12px;
+        padding: 40px 30px;
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        animation: slideInUp 0.6s ease-out;
+        will-change: transform;
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 188, 212, 0.1),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+      }
+
+      .feature-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px var(--glow-primary);
+      }
+
+      .feature-card:hover::before {
+        opacity: 1;
+      }
+
+      .feature-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: var(--bg-dark);
+        margin-bottom: 20px;
+        box-shadow: 0 0 30px var(--glow-primary);
+      }
+
+      .feature-card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+      }
+
+      .feature-card p {
+        font-size: 14px;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      .feature-accent {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--primary),
+          var(--secondary),
+          transparent
+        );
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+      }
+
+      .feature-card:hover .feature-accent {
+        transform: scaleX(1);
+      }
+
+      /* ========================================
+   HOW IT WORKS SECTION
+   ======================================== */
+
+      .steps-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+      }
+
+      .step {
+        position: relative;
+        padding: 30px;
+        background: var(--bg-card);
+        border: 2px solid rgba(0, 188, 212, 0.2);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        animation: slideInUp 0.6s ease-out;
+        will-change: transform;
+      }
+
+      .step-number {
+        font-family: "Orbitron", sans-serif;
+        font-size: 48px;
+        font-weight: 900;
+        color: var(--primary);
+        margin-bottom: 20px;
+        text-shadow: 0 0 20px var(--glow-primary);
+      }
+
+      .step-content h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .step-content p {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .step-connector {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .step-connector {
+          display: block;
+          position: absolute;
+          right: -40px;
+          top: 50%;
+          width: 40px;
+          height: 2px;
+          background: linear-gradient(90deg, var(--primary), transparent);
+        }
+
+        .step:last-child .step-connector {
+          display: none;
+        }
+      }
+
+      /* ========================================
+   RANKS SECTION
+   ======================================== */
+
+      .ranks-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 20px;
+      }
+
+      .rank-card {
+        background: var(--bg-card);
+        border: 2px solid rgba(0, 188, 212, 0.2);
+        border-radius: 12px;
+        padding: 25px 20px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        animation: slideInUp 0.6s ease-out;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        will-change: transform;
+      }
+
+      .rank-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .rank-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(0, 188, 212, 0.3);
+      }
+
+      .rank-card:hover::before {
+        opacity: 1;
+      }
+
+      .rank-letter {
+        font-family: "Orbitron", sans-serif;
+        font-size: 36px;
+        font-weight: 900;
+        margin-bottom: 10px;
+        text-shadow: 0 0 20px currentColor;
+      }
+
+      .rank-name {
+        font-size: 12px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+        font-weight: 700;
+      }
+
+      .rank-level {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        margin-bottom: 15px;
+      }
+
+      .rank-bar {
+        width: 100%;
+        height: 4px;
+        background: rgba(0, 188, 212, 0.1);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .rank-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        border-radius: 2px;
+        box-shadow: 0 0 10px var(--glow-primary);
+      }
+
+      /* Rank Colors */
+      .rank-e {
+        --rank-color: #9e9e9e;
+      }
+      .rank-e .rank-letter {
+        color: var(--rank-color);
+      }
+
+      .rank-d {
+        --rank-color: #2196f3;
+      }
+      .rank-d .rank-letter {
+        color: var(--rank-color);
+      }
+
+      .rank-c {
+        --rank-color: var(--primary);
+      }
+      .rank-c .rank-letter {
+        color: var(--rank-color);
+      }
+
+      .rank-b {
+        --rank-color: #4caf50;
+      }
+      .rank-b .rank-letter {
+        color: var(--rank-color);
+      }
+
+      .rank-a {
+        --rank-color: #ff9800;
+      }
+      .rank-a .rank-letter {
+        color: var(--rank-color);
+      }
+
+      .rank-s {
+        --rank-color: #e91e63;
+      }
+      .rank-s .rank-letter {
+        color: var(--rank-color);
+      }
+
+      .rank-ss {
+        --rank-color: var(--secondary);
+      }
+      .rank-ss .rank-letter {
+        color: var(--rank-color);
+      }
+
+      .rank-sss {
+        --rank-color: #ff1744;
+      }
+      .rank-sss .rank-letter {
+        color: var(--rank-color);
+      }
+
+      /* ========================================
+   MISSIONS SHOWCASE
+   ======================================== */
+
+      .missions-showcase {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 188, 212, 0.05),
+          rgba(255, 215, 0, 0.05)
+        );
+        border-radius: 16px;
+      }
+
+      .missions-container {
+        display: flex;
+        justify-content: center;
+      }
+
+      .missions-card {
+        background: var(--bg-card);
+        border: 2px solid var(--primary);
+        border-radius: 12px;
+        padding: 30px;
+        backdrop-filter: blur(10px);
+        max-width: 500px;
+        width: 100%;
+        box-shadow: 0 0 40px var(--glow-primary);
+        animation: slideInUp 0.6s ease-out;
+        will-change: transform;
+      }
+
+      .missions-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid rgba(0, 188, 212, 0.2);
+      }
+
+      .missions-title {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .missions-progress {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      .missions-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .mission-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 12px;
+        background: rgba(0, 188, 212, 0.05);
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      .mission-item:hover {
+        background: rgba(0, 188, 212, 0.1);
+        transform: translateX(5px);
+      }
+
+      .mission-check {
+        width: 24px;
+        height: 24px;
+        border: 2px solid var(--primary);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 12px;
+      }
+
+      .mission-item.completed .mission-check {
+        background: var(--primary);
+        color: var(--bg-dark);
+      }
+
+      .mission-info {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+      }
+
+      .mission-name {
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .mission-item.completed .mission-name {
+        text-decoration: line-through;
+        color: var(--text-tertiary);
+      }
+
+      .mission-reward {
+        font-size: 11px;
+        color: var(--secondary);
+        font-weight: 700;
+      }
+
+      /* ========================================
+   COMMUNITY SECTION
+   ======================================== */
+
+      .community-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+      }
+
+      .community-card {
+        background: var(--bg-card);
+        border: 2px solid rgba(0, 188, 212, 0.2);
+        border-radius: 12px;
+        padding: 40px 30px;
+        backdrop-filter: blur(10px);
+        text-align: center;
+        transition: all 0.3s ease;
+        animation: slideInUp 0.6s ease-out;
+        will-change: transform;
+      }
+
+      .community-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px var(--glow-primary);
+      }
+
+      .community-icon {
+        width: 70px;
+        height: 70px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        color: var(--bg-dark);
+        margin: 0 auto 20px;
+        box-shadow: 0 0 30px var(--glow-primary);
+      }
+
+      .community-card.discord .community-icon {
+        background: linear-gradient(135deg, #5865f2, #7289da);
+      }
+
+      .community-card.whatsapp .community-icon {
+        background: linear-gradient(135deg, #25d366, #20ba58);
+      }
+
+      .community-card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .community-card p {
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-bottom: 25px;
+        line-height: 1.6;
+      }
+
+      .btn-community {
+        background: transparent;
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        width: 100%;
+      }
+
+      .btn-community:hover {
+        background: rgba(0, 188, 212, 0.1);
+      }
+
+      /* ========================================
+   FAQ SECTION
+   ======================================== */
+
+      .faq-container {
+        max-width: 700px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .faq-item {
+        background: var(--bg-card);
+        border: 2px solid rgba(0, 188, 212, 0.2);
+        border-radius: 12px;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+        animation: slideInUp 0.6s ease-out;
+        will-change: transform;
+      }
+
+      .faq-question {
+        width: 100%;
+        padding: 20px;
+        background: none;
+        border: none;
+        color: var(--text-primary);
+        font-size: 14px;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.3s ease;
+      }
+
+      .faq-question:hover {
+        background: rgba(0, 188, 212, 0.1);
+        color: var(--primary);
+      }
+
+      .faq-question i {
+        transition: transform 0.3s ease;
+        color: var(--primary);
+        will-change: transform;
+      }
+
+      .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 200px;
+      }
+
+      .faq-answer p {
+        padding: 0 20px 20px;
+        color: var(--text-secondary);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      /* ========================================
+   CTA SECTION
+   ======================================== */
+
+      .cta {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 188, 212, 0.1),
+          rgba(255, 215, 0, 0.05)
+        );
+        border: 2px solid var(--primary);
+        border-radius: 16px;
+        text-align: center;
+        padding: 60px 40px;
+      }
+
+      .cta-content h2 {
+        font-family: "Audiowide", sans-serif;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .cta-content p {
+        font-size: 16px;
+        color: var(--text-secondary);
+        margin-bottom: 30px;
+      }
+
+      /* ========================================
+   FOOTER
+   ======================================== */
+
+      .footer {
+        background: var(--bg-darker);
+        border-top: 2px solid var(--primary);
+        padding: 60px 40px 20px;
+        margin-top: 80px;
+      }
+
+      .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-section h4 {
+        font-size: 14px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 15px;
+        color: var(--primary);
+      }
+
+      .footer-section p {
+        font-size: 13px;
+        color: var(--text-secondary);
+        line-height: 1.6;
+      }
+
+      .footer-section a {
+        display: block;
+        font-size: 13px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        margin-bottom: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .footer-section a:hover {
+        color: var(--primary);
+        transform: translateX(5px);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(0, 188, 212, 0.1);
+        color: var(--text-tertiary);
+        font-size: 12px;
+      }
+
+      /* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+      @media (max-width: 1024px) {
+        .header-content {
+          padding: 0 20px;
+        }
+
+        .hero {
+          padding: 60px 20px;
+        }
+
+        .hero-content {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .hero-title {
+          font-size: 42px;
+        }
+
+        section {
+          padding: 60px 20px;
+        }
+
+        .nav {
+          gap: 20px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .nav-toggle {
+          display: flex;
+        }
+
+        .nav {
+          display: none;
+        }
+
+        .hero-title {
+          font-size: 32px;
+        }
+
+        .hero-buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .section-title {
+          font-size: 32px;
+        }
+
+        .countdown {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .countdown-value {
+          font-size: 24px;
+        }
+
+        .feature-card {
+          padding: 25px 20px;
+        }
+
+        .rank-letter {
+          font-size: 28px;
+        }
+
+        .ranks-grid {
+          grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+          gap: 15px;
+        }
+
+        .cta-content h2 {
+          font-size: 28px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header-content {
+          padding: 0 15px;
+        }
+
+        .logo {
+          font-size: 18px;
+        }
+
+        .hero {
+          padding: 40px 15px;
+          margin-top: 70px;
+        }
+
+        .hero-title {
+          font-size: 24px;
+        }
+
+        .hero-description {
+          font-size: 14px;
+        }
+
+        section {
+          padding: 40px 15px;
+        }
+
+        .section-title {
+          font-size: 24px;
+        }
+
+        .section-subtitle {
+          font-size: 14px;
+        }
+
+        .countdown {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+
+        .countdown-value {
+          font-size: 20px;
+        }
+
+        .countdown-label {
+          font-size: 10px;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .feature-card {
+          padding: 20px 15px;
+        }
+
+        .community-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cta {
+          padding: 40px 20px;
+        }
+
+        .cta-content h2 {
+          font-size: 22px;
+        }
+
+        .cta-content p {
+          font-size: 14px;
+        }
+
+        .footer-content {
+          gap: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- BACKGROUND ANIMATED ELEMENTS -->
+    <div class="background-container">
+      <div class="grid-background"></div>
+      <div class="particle-container" id="particleContainer"></div>
+      <div class="glow-orb glow-orb-1"></div>
+      <div class="glow-orb glow-orb-2"></div>
+      <div class="glow-orb glow-orb-3"></div>
+    </div>
+
+    <!-- HEADER/NAVIGATION -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-bolt"></i>
+          <span>SPIKE</span>
+        </div>
+        <nav class="nav">
+          <a href="#features" class="nav-link">Funcionalidades</a>
+          <a href="#how-it-works" class="nav-link">Como Funciona</a>
+          <a href="#ranks" class="nav-link">Ranks</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+        </nav>
+        <button class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-badge">
+            <i class="fas fa-gamepad"></i>
+            SISTEMA DE RANKING
+          </div>
+          <h1 class="hero-title">
+            Suba de <span class="gradient-text">Rank</span> Todos os Dias
+          </h1>
+          <p class="hero-description">
+            Cumpra suas missões diárias, ganhe XP e suba através dos ranks E, D,
+            C, B, A, S, SS, SSS. Torne-se lendário.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary">
+              <span>Começar Agora</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+            <button class="btn btn-secondary">
+              <i class="fas fa-play"></i>
+              <span>Ver Demo</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="card-header">
+              <span class="card-title">PRÓXIMO LANÇAMENTO</span>
+              <div class="card-icon">
+                <i class="fas fa-rocket"></i>
+              </div>
+            </div>
+            <div class="countdown" id="countdown">
+              <div class="countdown-item">
+                <span class="countdown-value" id="days">00</span>
+                <span class="countdown-label">DIAS</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="hours">00</span>
+                <span class="countdown-label">HORAS</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="minutes">00</span>
+                <span class="countdown-label">MINUTOS</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="seconds">00</span>
+                <span class="countdown-label">SEGUNDOS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+      <div class="section-header">
+        <h2 class="section-title">Funcionalidades</h2>
+        <p class="section-subtitle">
+          Tudo que você precisa para dominar o ranking
+        </p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-tasks"></i>
+          </div>
+          <h3>Missões Diárias</h3>
+          <p>
+            Cumpra missões fixas e customizadas todos os dias para ganhar XP
+          </p>
+          <div class="feature-accent"></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Sistema de XP</h3>
+          <p>Ganhe experiência e suba de rank progressivamente</p>
+          <div class="feature-accent"></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <h3>8 Ranks Competitivos</h3>
+          <p>E, D, C, B, A, S, SS, SSS - Cada um com desafios únicos</p>
+          <div class="feature-accent"></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Rankings em Tempo Real</h3>
+          <p>Veja sua posição e compita com outros jogadores</p>
+          <div class="feature-accent"></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-star"></i>
+          </div>
+          <h3>Atributos Personalizáveis</h3>
+          <p>Customize sua experiência de acordo com seu estilo</p>
+          <div class="feature-accent"></div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <h3>Comunidade Ativa</h3>
+          <p>Conecte-se com jogadores via Discord e WhatsApp</p>
+          <div class="feature-accent"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="how-it-works" id="how-it-works">
+      <div class="section-header">
+        <h2 class="section-title">Como Funciona</h2>
+        <p class="section-subtitle">Seu caminho para se tornar lendário</p>
+      </div>
+      <div class="steps-container">
+        <div class="step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>Crie sua Conta</h3>
+            <p>Registre-se e escolha seu nome de caçador</p>
+          </div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>Cumpra Missões</h3>
+            <p>Complete as missões diárias e ganhe XP</p>
+          </div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>Suba de Rank</h3>
+            <p>Progresse através dos 8 ranks competitivos</p>
+          </div>
+          <div class="step-connector"></div>
+        </div>
+        <div class="step">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <h3>Domine o Ranking</h3>
+            <p>Chegue ao topo e torne-se lendário</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RANKS SECTION -->
+    <section class="ranks" id="ranks">
+      <div class="section-header">
+        <h2 class="section-title">Sistema de Ranks</h2>
+        <p class="section-subtitle">
+          Progresse através de 8 níveis competitivos
+        </p>
+      </div>
+      <div class="ranks-grid">
+        <div class="rank-card rank-e">
+          <div class="rank-letter">E</div>
+          <div class="rank-name">Iniciante</div>
+          <div class="rank-level">Rank 1</div>
+          <div class="rank-bar">
+            <div class="rank-bar-fill" style="width: 12.5%"></div>
+          </div>
+        </div>
+        <div class="rank-card rank-d">
+          <div class="rank-letter">D</div>
+          <div class="rank-name">Aprendiz</div>
+          <div class="rank-level">Rank 2</div>
+          <div class="rank-bar">
+            <div class="rank-bar-fill" style="width: 25%"></div>
+          </div>
+        </div>
+        <div class="rank-card rank-c">
+          <div class="rank-letter">C</div>
+          <div class="rank-name">Competente</div>
+          <div class="rank-level">Rank 3</div>
+          <div class="rank-bar">
+            <div class="rank-bar-fill" style="width: 37.5%"></div>
+          </div>
+        </div>
+        <div class="rank-card rank-b">
+          <div class="rank-letter">B</div>
+          <div class="rank-name">Experiente</div>
+          <div class="rank-level">Rank 4</div>
+          <div class="rank-bar">
+            <div class="rank-bar-fill" style="width: 50%"></div>
+          </div>
+        </div>
+        <div class="rank-card rank-a">
+          <div class="rank-letter">A</div>
+          <div class="rank-name">Avançado</div>
+          <div class="rank-level">Rank 5</div>
+          <div class="rank-bar">
+            <div class="rank-bar-fill" style="width: 62.5%"></div>
+          </div>
+        </div>
+        <div class="rank-card rank-s">
+          <div class="rank-letter">S</div>
+          <div class="rank-name">Elite</div>
+          <div class="rank-level">Rank 6</div>
+          <div class="rank-bar">
+            <div class="rank-bar-fill" style="width: 75%"></div>
+          </div>
+        </div>
+        <div class="rank-card rank-ss">
+          <div class="rank-letter">SS</div>
+          <div class="rank-name">Lendário</div>
+          <div class="rank-level">Rank 7</div>
+          <div class="rank-bar">
+            <div class="rank-bar-fill" style="width: 87.5%"></div>
+          </div>
+        </div>
+        <div class="rank-card rank-sss">
+          <div class="rank-letter">SSS</div>
+          <div class="rank-name">Divino</div>
+          <div class="rank-level">Rank 8</div>
+          <div class="rank-bar">
+            <div class="rank-bar-fill" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAILY MISSIONS SHOWCASE -->
+    <section class="missions-showcase">
+      <div class="section-header">
+        <h2 class="section-title">Missões Diárias</h2>
+        <p class="section-subtitle">
+          Exemplos de missões que você pode cumprir
+        </p>
+      </div>
+      <div class="missions-container">
+        <div class="missions-card">
+          <div class="missions-header">
+            <span class="missions-title">MISSÕES DE HOJE</span>
+            <div class="missions-progress">3/4 COMPLETAS</div>
+          </div>
+          <div class="missions-list">
+            <div class="mission-item completed">
+              <div class="mission-check">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="mission-info">
+                <span class="mission-name">Vencer 3 Partidas</span>
+                <span class="mission-reward">+250 XP</span>
+              </div>
+            </div>
+            <div class="mission-item completed">
+              <div class="mission-check">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="mission-info">
+                <span class="mission-name">Obter 20 Eliminações</span>
+                <span class="mission-reward">+500 XP</span>
+              </div>
+            </div>
+            <div class="mission-item completed">
+              <div class="mission-check">
+                <i class="fas fa-check"></i>
+              </div>
+              <div class="mission-info">
+                <span class="mission-name">Coletar 500 XP</span>
+                <span class="mission-reward">+300 XP</span>
+              </div>
+            </div>
+            <div class="mission-item">
+              <div class="mission-check">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="mission-info">
+                <span class="mission-name">Completar 2 Desafios</span>
+                <span class="mission-reward">+400 XP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY SECTION -->
+    <section class="community">
+      <div class="section-header">
+        <h2 class="section-title">Comunidade</h2>
+        <p class="section-subtitle">Conecte-se com outros jogadores</p>
+      </div>
+      <div class="community-grid">
+        <div class="community-card discord">
+          <div class="community-icon">
+            <i class="fab fa-discord"></i>
+          </div>
+          <h3>Servidor Discord</h3>
+          <p>Junte-se à comunidade, tire dúvidas e compartilhe estratégias</p>
+          <button class="btn btn-community">
+            <span>Entrar no Discord</span>
+            <i class="fas fa-external-link-alt"></i>
+          </button>
+        </div>
+        <div class="community-card whatsapp">
+          <div class="community-icon">
+            <i class="fab fa-whatsapp"></i>
+          </div>
+          <h3>Grupo WhatsApp</h3>
+          <p>Receba notificações, dicas e esteja sempre conectado</p>
+          <button class="btn btn-community">
+            <span>Entrar no WhatsApp</span>
+            <i class="fas fa-external-link-alt"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq" id="faq">
+      <div class="section-header">
+        <h2 class="section-title">Perguntas Frequentes</h2>
+        <p class="section-subtitle">Tudo que você precisa saber</p>
+      </div>
+      <div class="faq-container">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Como começo a jogar?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Basta criar sua conta, escolher seu nome de caçador e começar a
+              cumprir missões diárias para ganhar XP e subir de rank.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Quantos ranks existem?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Existem 8 ranks no total: E, D, C, B, A, S, SS e SSS. Cada um com
+              desafios e recompensas únicas.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Posso resetar meu progresso?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Sim, você pode resetar seu progresso a qualquer momento nas
+              configurações da conta. Isso limpará seu rank e XP.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Como funciona o sistema de XP?</span>
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Você ganha XP ao completar missões diárias. Quanto mais XP você
+              acumula, mais você sobe de rank.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta">
+      <div class="cta-content">
+        <h2>Pronto para Dominar?</h2>
+        <p>
+          Fique atento para o lançamento de SPIKE. A revolução do ranking está
+          chegando!
+        </p>
+        <button class="btn btn-primary btn-large">
+          <span>Notifique-me</span>
+          <i class="fas fa-bell"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>SPIKE</h4>
+          <p>Sistema de ranking gamificado para evolução pessoal</p>
+        </div>
+        <div class="footer-section">
+          <h4>Links</h4>
+          <a href="https://spikeapp-asvnylwm.manus.space/terms"
+            >Termos de Uso</a
+          >
+          <a href="https://spikeapp-asvnylwm.manus.space/terms"
+            >Política de Privacidade</a
+          >
+          <a href="#">Contato</a>
+        </div>
+        <div class="footer-section">
+          <h4>Comunidade</h4>
+          <a href="#">Discord</a>
+          <a href="#">WhatsApp</a>
+          <a href="#">Twitter</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SPIKE. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <script defer>
+      // ========================================
+      // SPIKE APP - GAMIFIED WEBSITE
+      // ========================================
+
+      // ========================================
+      // PARTICLES GENERATION
+      // ========================================
+
+      function generateParticles() {
+        const container = document.querySelector(".particle-container");
+        const particleCount = 50;
+
+        for (let i = 0; i < particleCount; i++) {
+          const particle = document.createElement("div");
+          particle.className = "particle";
+          particle.style.left = Math.random() * 100 + "%";
+          particle.style.top = Math.random() * 100 + "%";
+          particle.style.animationDelay = Math.random() * 20 + "s";
+          particle.style.animationDuration = Math.random() * 10 + 15 + "s";
+          container.appendChild(particle);
+        }
+      }
+
+      // ========================================
+      // COUNTDOWN TIMER
+      // ========================================
+
+      function updateCountdown() {
+        // Set launch date to 30 days from now
+        const launchDate = new Date();
+        launchDate.setDate(launchDate.getDate() + 30);
+
+        function tick() {
+          const now = new Date().getTime();
+          const distance = launchDate - now;
+
+          if (distance < 0) {
+            document.getElementById("days").textContent = "00";
+            document.getElementById("hours").textContent = "00";
+            document.getElementById("minutes").textContent = "00";
+            document.getElementById("seconds").textContent = "00";
+            return;
+          }
+
+          const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          const hours = Math.floor(
+            (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          const minutes = Math.floor(
+            (distance % (1000 * 60 * 60)) / (1000 * 60),
+          );
+          const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+          document.getElementById("days").textContent = String(days).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("hours").textContent = String(hours).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("minutes").textContent = String(
+            minutes,
+          ).padStart(2, "0");
+          document.getElementById("seconds").textContent = String(
+            seconds,
+          ).padStart(2, "0");
+        }
+
+        tick();
+        setInterval(tick, 1000);
+      }
+
+      // ========================================
+      // SMOOTH SCROLL NAVIGATION
+      // ========================================
+
+      document.querySelectorAll(".nav-link").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const href = link.getAttribute("href");
+          if (href.startsWith("#")) {
+            const element = document.querySelector(href);
+            if (element) {
+              element.scrollIntoView({ behavior: "smooth" });
+            }
+          }
+        });
+      });
+
+      // ========================================
+      // INTERSECTION OBSERVER FOR ANIMATIONS
+      // ========================================
+
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -100px 0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = "slideInUp 0.6s ease-out forwards";
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document
+        .querySelectorAll(
+          ".feature-card, .step, .rank-card, .community-card, .faq-item, .missions-card",
+        )
+        .forEach((el) => {
+          observer.observe(el);
+        });
+
+      // ========================================
+      // FAQ ACCORDION
+      // ========================================
+
+      document.querySelectorAll(".faq-question").forEach((button) => {
+        button.addEventListener("click", () => {
+          const faqItem = button.parentElement;
+          const isActive = faqItem.classList.contains("active");
+
+          // Close all other FAQ items
+          document.querySelectorAll(".faq-item").forEach((item) => {
+            item.classList.remove("active");
+          });
+
+          // Toggle current item
+          if (!isActive) {
+            faqItem.classList.add("active");
+          }
+        });
+      });
+
+      // ========================================
+      // BUTTON INTERACTIONS
+      // ========================================
+
+      document.querySelectorAll(".btn").forEach((button) => {
+        button.addEventListener("click", function (e) {
+          // Create ripple effect
+          const ripple = document.createElement("span");
+          const rect = this.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const x = e.clientX - rect.left - size / 2;
+          const y = e.clientY - rect.top - size / 2;
+
+          ripple.style.width = ripple.style.height = size + "px";
+          ripple.style.left = x + "px";
+          ripple.style.top = y + "px";
+          ripple.classList.add("ripple");
+
+          this.appendChild(ripple);
+
+          setTimeout(() => ripple.remove(), 600);
+        });
+      });
+
+      // ========================================
+      // HEADER SCROLL EFFECT
+      // ========================================
+
+      let lastScrollTop = 0;
+      const header = document.querySelector(".header");
+
+      window.addEventListener("scroll", () => {
+        const scrollTop =
+          window.pageYOffset || document.documentElement.scrollTop;
+
+        if (scrollTop > 100) {
+          header.style.boxShadow = "0 0 30px rgba(0, 188, 212, 0.3)";
+        } else {
+          header.style.boxShadow = "0 0 30px rgba(0, 188, 212, 0.2)";
+        }
+
+        lastScrollTop = scrollTop;
+      });
+
+      // ========================================
+      // RANK CARD HOVER EFFECT
+      // ========================================
+
+      document.querySelectorAll(".rank-card").forEach((card) => {
+        card.addEventListener("mouseenter", function () {
+          this.style.borderColor = "var(--primary)";
+        });
+
+        card.addEventListener("mouseleave", function () {
+          this.style.borderColor = "rgba(0, 188, 212, 0.2)";
+        });
+      });
+
+      // ========================================
+      // FEATURE CARD INTERACTION
+      // ========================================
+
+      document.querySelectorAll(".feature-card").forEach((card) => {
+        card.addEventListener("mouseenter", function () {
+          this.style.borderColor = "var(--primary)";
+        });
+
+        card.addEventListener("mouseleave", function () {
+          this.style.borderColor = "rgba(0, 188, 212, 0.2)";
+        });
+      });
+
+      // ========================================
+      // MISSION ITEM INTERACTION
+      // ========================================
+
+      document.querySelectorAll(".mission-item").forEach((item) => {
+        item.addEventListener("click", function () {
+          this.classList.toggle("completed");
+        });
+      });
+
+      // ========================================
+      // MOBILE MENU TOGGLE
+      // ========================================
+
+      const navToggle = document.querySelector(".nav-toggle");
+      const nav = document.querySelector(".nav");
+
+      if (navToggle) {
+        navToggle.addEventListener("click", () => {
+          nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+          navToggle.classList.toggle("active");
+        });
+      }
+
+      // ========================================
+      // NOTIFICATION SYSTEM
+      // ========================================
+
+      function showNotification(message, type = "info") {
+        const notification = document.createElement("div");
+        notification.className = `notification notification-${type}`;
+        notification.textContent = message;
+        notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        padding: 15px 25px;
+        background: rgba(0, 188, 212, 0.9);
+        color: white;
+        border-radius: 8px;
+        z-index: 2000;
+        animation: slideInRight 0.3s ease-out;
+        box-shadow: 0 0 20px rgba(0, 188, 212, 0.5);
+        font-size: 14px;
+        max-width: 300px;
+    `;
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+          notification.style.animation = "slideInLeft 0.3s ease-out reverse";
+          setTimeout(() => notification.remove(), 300);
+        }, 3000);
+      }
+
+      // ========================================
+      // BUTTON CLICK HANDLERS
+      // ========================================
+
+      document
+        .querySelectorAll(".btn-primary, .btn-secondary")
+        .forEach((button) => {
+          button.addEventListener("click", function (e) {
+            if (this.textContent.includes("ComeÃ§ar")) {
+              showNotification("ðŸŽ® Redirecionando para o app...", "success");
+            } else if (this.textContent.includes("Demo")) {
+              showNotification("â–¶ï¸ Iniciando demonstraÃ§Ã£o...", "info");
+            } else if (this.textContent.includes("Notifique")) {
+              showNotification(
+                "ðŸ”” VocÃª serÃ¡ notificado no lanÃ§amento!",
+                "success",
+              );
+            }
+          });
+        });
+
+      document.querySelectorAll(".btn-community").forEach((button) => {
+        button.addEventListener("click", function (e) {
+          if (this.textContent.includes("Discord")) {
+            showNotification("ðŸ’œ Abrindo servidor Discord...", "info");
+          } else if (this.textContent.includes("WhatsApp")) {
+            showNotification("ðŸ’š Abrindo grupo WhatsApp...", "info");
+          }
+        });
+      });
+
+      // ========================================
+      // PARALLAX EFFECT
+      // ========================================
+
+      window.addEventListener("scroll", () => {
+        const scrolled = window.pageYOffset;
+        const glowOrbs = document.querySelectorAll(".glow-orb");
+
+        glowOrbs.forEach((orb, index) => {
+          orb.style.transform = `translateY(${scrolled * (0.1 + index * 0.05)}px)`;
+        });
+      });
+
+      // ========================================
+      // KEYBOARD SHORTCUTS
+      // ========================================
+
+      document.addEventListener("keydown", (e) => {
+        // Press '?' to show help
+        if (e.key === "?") {
+          showNotification(
+            "âŒ¨ï¸ Pressione ESC para fechar modais, Use setas para navegar",
+            "info",
+          );
+        }
+
+        // Press 'G' to go to features
+        if (e.key === "g" || e.key === "G") {
+          document
+            .querySelector("#features")
+            .scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Press 'R' to go to ranks
+        if (e.key === "r" || e.key === "R") {
+          document
+            .querySelector("#ranks")
+            .scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
+      // ========================================
+      // PERFORMANCE OPTIMIZATION
+      // ========================================
+
+      // Lazy load images
+      if ("IntersectionObserver" in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const img = entry.target;
+              img.src = img.dataset.src;
+              img.classList.add("loaded");
+              observer.unobserve(img);
+            }
+          });
+        });
+
+        document.querySelectorAll("img[data-src]").forEach((img) => {
+          imageObserver.observe(img);
+        });
+      }
+
+      // ========================================
+      // INITIALIZATION
+      // ========================================
+
+      document.addEventListener("DOMContentLoaded", () => {
+        console.log("ðŸŽ® SPIKE App Gamified Website Loaded");
+
+        // Generate particles
+        generateParticles();
+
+        // Start countdown
+        updateCountdown();
+
+        // Add some initial animations
+        document
+          .querySelectorAll(
+            ".hero-badge, .hero-title, .hero-description, .hero-buttons",
+          )
+          .forEach((el, index) => {
+            el.style.opacity = "0";
+            el.style.animation = `slideInLeft 0.8s ease-out ${index * 0.1}s forwards`;
+          });
+
+        // Log keyboard shortcuts
+        console.log(
+          "ðŸ’¡ Dicas: Pressione ? para ajuda, G para funcionalidades, R para ranks",
+        );
+      });
+
+      // ========================================
+      // UTILITY FUNCTIONS
+      // ========================================
+
+      function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+          const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+          };
+          clearTimeout(timeout);
+          timeout = setTimeout(later, wait);
+        };
+      }
+
+      function throttle(func, limit) {
+        let inThrottle;
+        return function (...args) {
+          if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => (inThrottle = false), limit);
+          }
+        };
+      }
+
+      // ========================================
+      // CUSTOM STYLES FOR RIPPLE EFFECT
+      // ========================================
+
+      const style = document.createElement("style");
+      style.textContent = `
+    .btn {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        transform: scale(0);
+        animation: rippleEffect 0.6s ease-out;
+        pointer-events: none;
+    }
+
+    @keyframes rippleEffect {
+        to {
+            transform: scale(4);
+            opacity: 0;
+        }
+    }
+
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .notification {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .notification-success {
+        background: linear-gradient(135deg, #4CAF50, #45a049) !important;
+    }
+
+    .notification-error {
+        background: linear-gradient(135deg, #F44336, #da190b) !important;
+    }
+
+    .notification-info {
+        background: linear-gradient(135deg, #00BCD4, #0097A7) !important;
+    }
+`;
+
+      document.head.appendChild(style);
+
+      // ========================================
+      // EASTER EGG
+      // ========================================
+
+      let easterEggSequence = [];
+      const easterEggCode = [
+        "ArrowUp",
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowLeft",
+        "ArrowRight",
+        "b",
+        "a",
+      ];
+
+      document.addEventListener("keydown", (e) => {
+        easterEggSequence.push(e.key);
+        easterEggSequence = easterEggSequence.slice(-easterEggCode.length);
+
+        if (easterEggSequence.join(",") === easterEggCode.join(",")) {
+          activateEasterEgg();
+        }
+      });
+
+      function activateEasterEgg() {
+        console.log("ðŸŽ® EASTER EGG ATIVADO!");
+        showNotification(
+          "ðŸŽ® MODO LENDÃRIO ATIVADO! VocÃª Ã© um verdadeiro caÃ§ador!",
+          "success",
+        );
+
+        // Add special effects
+        document.body.style.filter = "hue-rotate(360deg)";
+        setTimeout(() => {
+          document.body.style.filter = "hue-rotate(0deg)";
+        }, 1000);
+
+        // Trigger confetti-like effect
+        for (let i = 0; i < 50; i++) {
+          const confetti = document.createElement("div");
+          confetti.style.cssText = `
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #00BCD4, #FFD700);
+            left: ${Math.random() * 100}%;
+            top: -10px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fall ${2 + Math.random() * 2}s linear forwards;
+        `;
+          document.body.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 4000);
+        }
+      }
+
+      // Add fall animation for confetti
+      const confettiStyle = document.createElement("style");
+      confettiStyle.textContent = `
+    @keyframes fall {
+        to {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+`;
+      document.head.appendChild(confettiStyle);
+
+      console.log("âœ… SPIKE App Gamified Website - All systems ready!");
+    </script>
+  </body>
+</html>
